@@ -1,0 +1,8 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<pre id="o"></pre><video id="v" autoplay playsinline muted style="width:100%"></video>
+<script>
+const o=document.getElementById('o');o.textContent='origin: '+location.origin+'\n';
+navigator.mediaDevices.getUserMedia({video:true})
+ .then(s=>{document.getElementById('v').srcObject=s;o.textContent+='camera: GRANTED (no data leaves this page)';})
+ .catch(e=>{o.textContent+='camera: '+e.name;});
+</script>
